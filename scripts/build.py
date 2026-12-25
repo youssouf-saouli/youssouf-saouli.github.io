@@ -4,11 +4,18 @@ from datetime import date
 from html import escape as e
 from pathlib import Path
 
-from projects import PROJECTS, SMALL, TEXT
+from projects import PROJECTS, SITES, SMALL, TEXT
 
 SITE = Path(__file__).resolve().parent.parent / "site"
 URL = "https://youssouf-saouli.github.io/"
 GITHUB, LINKEDIN = "https://github.com/youssouf-saouli", "https://www.linkedin.com/in/youssouf-saouli"
+
+
+def link(slug, lang=None):
+    """Address of a project, in one language if asked."""
+    if slug in SITES:
+        return SITES[slug].format(lang=lang) if lang else "/".join(SITES[slug].split("/")[:3]) + "/"
+    return f"{URL}{slug}/" + (f"?lang={lang}" if lang else "")
 
 
 def page(lang):
@@ -18,7 +25,7 @@ def page(lang):
     person = {"@type": "Person", "@id": URL + "#me", "name": "Youssouf SAOULI", "url": URL, "description": t["role"],
               "sameAs": [LINKEDIN, GITHUB], "address": {"@type": "PostalAddress", "addressLocality": "Paris", "addressCountry": "FR"},
               "knowsAbout": ["Machine learning", "Deep learning", "Data science", "Python", "SQL"]}
-    works = [{"@type": "WebApplication", "name": n, "url": f"{URL}{s}/", "description": d[i], "applicationCategory": "EducationalApplication",
+    works = [{"@type": "WebApplication", "name": n, "url": link(s), "description": d[i], "applicationCategory": "EducationalApplication",
               "operatingSystem": "Web", "author": {"@id": URL + "#me"}, "sameAs": f"{GITHUB}/{s}"} for s, n, _, _, _, _, d, _, _ in PROJECTS]
     ld = json.dumps({"@context": "https://schema.org", "@graph": [
         {"@type": "ProfilePage", "@id": here, "url": here, "name": t["title"], "inLanguage": lang, "mainEntity": {"@id": URL + "#me"}}, person, *works]}, ensure_ascii=False)
@@ -28,16 +35,16 @@ def page(lang):
 <p class="name"><img src="{root}logos/{s}.svg" alt="" width="34" height="34">{n}</p>
 <h2>{e(q[i])}</h2>
 <p>{e(d[i])}</p>
-<p class="go"><a class="open" href="{URL}{s}/?lang={lang}">{e(go[i])}</a> <a href="{GITHUB}/{s}">{t["code"]}<span class="sr"> {n}</span></a></p>
+<p class="go"><a class="open" href="{link(s, lang)}">{e(go[i])}</a> <a href="{GITHUB}/{s}">{t["code"]}<span class="sr"> {n}</span></a></p>
 <p class="stack">{e(stack if not i else stack.replace("French open data", "données publiques").replace("BM25 search", "recherche BM25").replace("Onisep open data", "données ouvertes Onisep").replace("text classifier", "classifieur de texte").replace("rules", "règles"))}</p>
 </div>
-<a class="shot" href="{URL}{s}/?lang={lang}" tabindex="-1" aria-hidden="true"><img src="{root}shots/{s}-{lang}.webp" alt="{e(t["shot"].format(n))}" width="1280" height="800"{"" if k < 1 else ' loading="lazy"'}></a>
+<a class="shot" href="{link(s, lang)}" tabindex="-1" aria-hidden="true"><img src="{root}shots/{s}-{lang}.webp" alt="{e(t["shot"].format(n))}" width="1280" height="800"{"" if k < 1 else ' loading="lazy"'}></a>
 </article>''' for k, (s, n, bg, ink, acc, q, d, go, stack) in enumerate(p for p in PROJECTS if p[0] not in SMALL))
     small = "\n".join(f'''<article id="{s}">
 <p class="name"><img src="{root}logos/{s}.svg" alt="" width="34" height="34">{n}</p>
 <h3>{e(q[i])}</h3>
 <p>{e(d[i])}</p>
-<p class="go"><a href="{URL}{s}/?lang={lang}">{e(go[i])}</a> <a href="{GITHUB}/{s}">{t["code"]}<span class="sr"> {n}</span></a></p>
+<p class="go"><a href="{link(s, lang)}">{e(go[i])}</a> <a href="{GITHUB}/{s}">{t["code"]}<span class="sr"> {n}</span></a></p>
 <p class="stack">{e(stack)}</p>
 </article>''' for s, n, _, _, _, q, d, go, stack in PROJECTS if s in SMALL)
     return f'''<!DOCTYPE html>
@@ -95,10 +102,10 @@ def page(lang):
 (SITE / "index.html").write_text(page("en"), encoding="utf-8")
 (SITE / "fr" / "index.html").write_text(page("fr"), encoding="utf-8")
 today = date.today().isoformat()
-urls = [URL, URL + "fr/"] + [f"{URL}{p[0]}/" for p in PROJECTS]
+urls = [URL, URL + "fr/"] + [f"{URL}{p[0]}/" for p in PROJECTS if p[0] not in SITES]
 (SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"<url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
 (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {URL}sitemap.xml\n")
 (SITE / "llms.txt").write_text(f"# Youssouf SAOULI\n\n> {TEXT['en']['role']} {TEXT['en']['intro']}\n\nLinkedIn: {LINKEDIN}\nGitHub: {GITHUB}\n\n## Projects\n"
-    + "".join(f"- [{n}]({URL}{s}/): {d[0]} Built with {st}. Code: {GITHUB}/{s}\n" for s, n, _, _, _, _, d, _, st in PROJECTS), encoding="utf-8")
+    + "".join(f"- [{n}]({link(s)}): {d[0]} Built with {st}. Code: {GITHUB}/{s}\n" for s, n, _, _, _, _, d, _, st in PROJECTS), encoding="utf-8")
 print("2 pages,", len(PROJECTS), "projects")

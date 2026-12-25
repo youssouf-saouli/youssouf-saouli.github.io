@@ -23,11 +23,21 @@ PROJECTS = [
      ("35,396 posts read as an investigation: what happened, who amplified it and what was said. Every number shows its source. Datathon project.",
       "35 396 posts lus comme une enquête : ce qui s'est passé, qui l'a amplifié, ce qui s'est dit. Chaque chiffre montre sa source. Projet de datathon."),
      ("Read the investigation", "Lire l'enquête"), "pandas · LangChain · n8n"),
+    ("medsecure", "MedSecure", "#17332E", "#F6F2EA", "#8FDCCB",
+     ("Who can read a patient's record?", "Qui peut lire le dossier d'un patient ?"),
+     ("Log in as a doctor, a secretary or an administrator of an invented clinic. Each sees something different, because the database itself hides the rest and logs every visit.",
+      "Connectez-vous comme médecin, secrétaire ou administrateur d'une clinique inventée. Chacun voit autre chose : la base de données cache le reste elle-même et note chaque visite."),
+     ("Enter the clinic", "Entrer dans la clinique"), "PostgreSQL · Flask · Supabase"),
     ("modellab", "ModelLab", "#F5F3EC", "#1B1E24", "#A9360F",
      ("How often is a model actually right?", "Un modèle a-t-il vraiment souvent raison ?"),
      ("Ask real models about homes, electricity or pay, then compare their answers with what happened. You can also test your own CSV: it never leaves your browser.",
       "Interrogez de vrais modèles sur un logement, l'électricité ou un salaire, puis comparez avec la réalité. Vous pouvez aussi tester votre propre CSV : il ne quitte jamais votre navigateur."),
      ("Ask a model", "Interroger un modèle"), "scikit-learn · Keras · Pyodide"),
+    ("cinesense", "CineSense", "#15110E", "#F4EEE4", "#F0B23E",
+     ("Can a machine tell if you liked the film?", "Une machine devine-t-elle si vous avez aimé le film ?"),
+     ("Write a review and a small model reads its mood, in English or French. The page also says how often it is wrong.",
+      "Écrivez un avis : un petit modèle lit son humeur, en français ou en anglais. La page dit aussi combien de fois il se trompe."),
+     ("Review a film", "Donner un avis"), "scikit-learn · Flask · React"),
     ("skyquery", "SkyQuery", "#DDE8F6", "#0B1B33", "#1550A8",
      ("Which planes are over France right now?", "Quels avions survolent la France ?"),
      ("Write SQL on real flights, refreshed about every 30 minutes, and read the answer on a departure board. Nothing to install.",
@@ -58,10 +68,16 @@ PROJECTS = [
 # Shown in the short list at the end instead of a full band.
 SMALL = {"qaforge", "userdesk"}
 
+# Projects that need a server are on Vercel. The others are on GitHub Pages, at /name/.
+SITES = {
+    "medsecure": "https://medsecure-demo.vercel.app/lang/{lang}",
+    "cinesense": "https://cinesense-reviews.vercel.app/?lang={lang}",
+}
+
 TEXT = {
     "en": {
         "title": "Youssouf SAOULI, AI & Data projects you can try",
-        "desc": "Youssouf SAOULI, AI & Data apprentice and MSc student in Paris. Ten projects to try in your browser: play Pong against an AI, map access to doctors, query live flights.",
+        "desc": "Youssouf SAOULI, AI & Data apprentice and MSc student in Paris. Twelve projects to try in your browser: play Pong against an AI, map access to doctors, query live flights.",
         "role": "AI & Data apprentice, MSc student in Computer Science & Data Science. Paris.",
         "intro": "I build AI projects that answer one clear question. Each one opens in your browser, with nothing to install.",
         "projects": "Projects", "small": "Smaller projects", "code": "Code", "other": "Français", "skip": "Skip to the projects",
@@ -71,7 +87,7 @@ TEXT = {
     },
     "fr": {
         "title": "Youssouf SAOULI, des projets IA & Data à essayer",
-        "desc": "Youssouf SAOULI, apprenti IA & Data et étudiant en master à Paris. Dix projets à essayer dans le navigateur : Pong contre une IA, accès aux médecins, vols en direct.",
+        "desc": "Youssouf SAOULI, apprenti IA & Data et étudiant en master à Paris. Douze projets à essayer dans le navigateur : Pong contre une IA, accès aux médecins, vols en direct.",
         "role": "Apprenti IA & Data, étudiant en master Computer Science & Data Science. Paris.",
         "intro": "Je crée des projets d'IA qui répondent à une question claire. Chacun s'ouvre dans votre navigateur, sans rien installer.",
         "projects": "Projets", "small": "Projets plus petits", "code": "Code", "other": "English", "skip": "Aller aux projets",
