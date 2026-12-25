@@ -1,0 +1,18 @@
+# Youssouf SAOULI
+
+> AI & Data apprentice, MSc student in Computer Science & Data Science. Paris. I build AI projects that answer one clear question. Each one opens in your browser, with nothing to install.
+
+LinkedIn: https://www.linkedin.com/in/youssouf-saouli
+GitHub: https://github.com/youssouf-saouli
+
+## Projects
+- [PongMind](https://youssouf-saouli.github.io/pongmind/): It only ever saw the pixels of the Atari game. It now beats the original computer player 21 to 0.8 on average. Take the left paddle. Built with PyTorch · Deep Q-Network · ONNX. Code: https://github.com/youssouf-saouli/pongmind
+- [Cartoubib](https://youssouf-saouli.github.io/cartoubib/): Type any French town and see how many GP visits a year its residents can expect, next to its department and the country. Built with French open data · Python · JavaScript. Code: https://github.com/youssouf-saouli/cartoubib
+- [Rustine](https://youssouf-saouli.github.io/rustine/): Give it a photo: it marks litter, cracks and potholes. The AI runs on your device, so the photo is not sent anywhere. Built with YOLOX · PyTorch · ONNX Runtime Web. Code: https://github.com/youssouf-saouli/rustine
+- [CrisisLens](https://youssouf-saouli.github.io/crisislens/): 35,396 posts read as an investigation: what happened, who amplified it and what was said. Every number shows its source. Datathon project. Built with pandas · LangChain · n8n. Code: https://github.com/youssouf-saouli/crisislens
+- [ModelLab](https://youssouf-saouli.github.io/modellab/): Ask real models about homes, electricity or pay, then compare their answers with what happened. You can also test your own CSV: it never leaves your browser. Built with scikit-learn · Keras · Pyodide. Code: https://github.com/youssouf-saouli/modellab
+- [SkyQuery](https://youssouf-saouli.github.io/skyquery/): Write SQL on real flights, refreshed about every 30 minutes, and read the answer on a departure board. Nothing to install. Built with SQL · SQLite · WebAssembly. Code: https://github.com/youssouf-saouli/skyquery
+- [Déclic](https://youssouf-saouli.github.io/declic/): Read invented group chats message by message. The bot asks the pupil first, in private, and reports nobody. A proof of concept for schools. Built with JavaScript · text classifier · rules. Code: https://github.com/youssouf-saouli/declic
+- [Balise](https://youssouf-saouli.github.io/balise/): Say what you enjoy in your own words. You get French jobs, the years of study they take and the courses that lead there, from official sources. Built with BM25 search · Onisep open data. Code: https://github.com/youssouf-saouli/balise
+- [QAForge](https://youssouf-saouli.github.io/qaforge/): A starter kit that turns Python tests into a web page saying what was checked, what was expected and what the program did. Built with pytest · Locust · GitHub Actions. Code: https://github.com/youssouf-saouli/qaforge
+- [UserDesk](https://youssouf-saouli.github.io/userdesk/): Use a small Java user manager and watch the SQL it sends at each step, in memory first, then with a real database. Built with Java · JDBC · H2. Code: https://github.com/youssouf-saouli/userdesk
